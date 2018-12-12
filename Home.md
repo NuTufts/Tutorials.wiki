@@ -1,6 +1,6 @@
 Welcome to the NuTufts Tutorials wiki!
 
-Courses
+Tutorials
 
 * Introduction to Unix (mostly external training)
 
