@@ -22,3 +22,7 @@ Container located at `~/working/containers/singularity-sl6-cvmfs`
     ```
     ups list -aK+ uboonecode
     ```
+* setup ubooncode version
+    ```
+    setup uboonecode v08_03_00 -q e17:prof
+    ```
