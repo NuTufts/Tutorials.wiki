@@ -16,4 +16,7 @@ ON MEITNER
     ```
     source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
     ```
-* 
+* list uboonecode versions available
+    ```
+    ups list -aKs uboonecode
+    ```
