@@ -2,7 +2,7 @@
 
 Instead of using the Fermilab virtual machines, it might be useful to run our code inside a singularity container and/or to develop on machine outside the lab.
 
-## Quick Instructions
+## Quick Instructions: New Development Environment
 
 ON MEITNER
 
@@ -16,4 +16,4 @@ ON MEITNER
     ```
     source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
     ```
-*
+* 
