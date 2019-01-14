@@ -12,3 +12,8 @@ ON MEITNER
     cvmfs_config probe
     singularity shell -B /cvmfs:/cvmfs,/media/hdd1:/media/hdd1 ~/working/containers/singularity-sl6-cvmfs/uboonecode-deps-sl6-wzmq-v2-wgdb.img
     ```
+* setup ubooncode located on CVMFS
+    ```
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+    ```
+*
