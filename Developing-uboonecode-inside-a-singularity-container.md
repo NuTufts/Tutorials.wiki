@@ -6,6 +6,8 @@ Instead of using the Fermilab virtual machines, it might be useful to run our co
 
 ON MEITNER
 
+Container located at `~/working/containers/singularity-sl6-uboonecode`
+
 * start singularity container with sl6 dependencies installed 
 
     ```
@@ -18,5 +20,5 @@ ON MEITNER
     ```
 * list uboonecode versions available
     ```
-    ups list -aKs uboonecode
+    ups list -aK+ uboonecode
     ```
