@@ -22,7 +22,36 @@ Container located at `~/working/containers/singularity-sl6-cvmfs`
     ```
     ups list -aK+ uboonecode
     ```
-* setup ubooncode version
+* setup ubooncode version (change desired version accordingly)
     ```
     setup uboonecode v08_03_00 -q e17:prof
     ```
+* setup mrb
+    ```
+    setup mrb
+    ```
+* make new development environment
+    ```
+    mkdir dev
+    cd dev
+    mrb newDev
+    ```
+* setup shell to use local development environment (change version accordingly)
+    ```
+    source localProducts_larsoft_v08_03_00_e17_prof/setup
+    ```
+* checkout sources to work on
+    ```
+    cd srcs
+    mrb g uboonecode
+    mrb g ubcv
+    ```
+* setup environment for the build
+    ```
+    mrbsetenv
+    ```
+* build
+    ```
+    mrb i -j4
+    ```
+
