@@ -48,12 +48,15 @@ Note, before actually building the container, we have to download some security 
       scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/grid-security /tmp/$USER
       scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
 
-* Edit the container build file to copy the certificates from your `tmp` directory. Replace all the `$USER` instances to your user name. (We won't be able to rely on the shell to do this for us.) The following lines need to be changed
+* Edit the container build file, `Singularity`, to copy the certificates from your `tmp` directory. Replace all the `$USER` instances to your user name. (We won't be able to rely on the shell to do this for us.) The following lines need to be changed
 
       cp /tmp/$USER/krb5.conf /etc/
       cp -r /tmp/$USER/grid-security/* /etc/$USER/grid-security/
       cp /tmp/$USER/vomses /etc/
 
+* finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like.
+
+      sudo $SINGULARITY_BIN build xfer_xrootd.img Singulariy
 
 
 
