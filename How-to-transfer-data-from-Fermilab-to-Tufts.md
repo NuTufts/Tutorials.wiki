@@ -54,7 +54,7 @@ Note, before actually building the container, we have to download some security 
 
 * finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like. Note that the environment variable, `SINGULARITY_BIN`, was defined by the `setup_singularity2.sh` script.
 
-      sudo $SINGULARITY_BIN build xfer_xrootd.img Singulariy
+      sudo -E $SINGULARITY_BIN build xfer_xrootd.img Singulariy
 
 
 
