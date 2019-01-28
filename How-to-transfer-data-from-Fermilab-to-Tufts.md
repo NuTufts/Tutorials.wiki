@@ -3,7 +3,7 @@
 
 These instructions have the specific case of members of the Tufts group in mind when providing example instructions
 
-## Pre-reqs
+## pre-reqs
 
 * account on the meitner machine
 * account on the Tufts-grid
