@@ -8,6 +8,8 @@
 
 # Creating the singularity container
 
+## Setup singularity on meitner and get the build instructions for the container
+
 * Log into meitner
 * copy the singularity setup script from here `/media/hdd1/nutufts/setup_files/`. You need version 2 (which is the version run on the Tufts grid). A good place for it is in your home directory: `~/` or `$HOME`
 
@@ -27,6 +29,14 @@
       cd containers
       git clone https://github.com/larbys/singularity-xrootd
 
-*  
+## building the container
+
+The [readme](https://github.com/larbys/singularity-xrootd) for the repo has the general instructions. We provide instructions here as well specific to the meitner machine and for the Tufts group. 
+
+Note, before actually building the container, we have to download some security files from Fermilab and put them in a folder in the `/tmp` directory. (We have to put the files on `/tmp` in order for the singularity build instructions to be able to find them. 
+
+* make a personal folder on `/tmp`. (We use the value of the `USER` environment variable in the example command below.)
+
+     mkdir /tmp/$USER
 
       
