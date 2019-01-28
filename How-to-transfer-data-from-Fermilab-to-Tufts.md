@@ -37,6 +37,6 @@ Note, before actually building the container, we have to download some security 
 
 * make a personal folder on `/tmp`. (We use the value of the `USER` environment variable in the example command below.)
 
-     mkdir /tmp/$USER
+      mkdir /tmp/$USER
 
       
