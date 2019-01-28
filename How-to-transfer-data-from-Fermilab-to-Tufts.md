@@ -1,9 +1,16 @@
 
-## Summary
+# Summary
+
+## instructions
 
 * [create singularity container with tools for transferring on meitner](https://github.com/NuTufts/Tutorials/wiki/How-to-transfer-data-from-Fermilab-to-Tufts#creating-the-singularity-container)
-* ???
-* profit
+* move the container onto the Tufts grid
+* define the setup of files to transfer
+* setup a job on tufts grid to start the transfer
+* check the transfer
+* (optional) register the files into the Tufts-PUBS database in order to process the files through the DL-LEE reconstruction chain
+
+## description of files one might want to transfer
 
 
 # Creating the singularity container
