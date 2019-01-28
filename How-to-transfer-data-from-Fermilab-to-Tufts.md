@@ -1,6 +1,15 @@
 
 # Summary
 
+These instructions have the specific case of members of the Tufts group in mind when providing example instructions
+
+## Pre-reqs
+
+* account on the meitner machine
+* account on the Tufts-grid
+* a FNAL account
+* sudo access to the meither machine
+
 ## instructions
 
 * [create singularity container with tools for transferring on meitner](https://github.com/NuTufts/Tutorials/wiki/How-to-transfer-data-from-Fermilab-to-Tufts#creating-the-singularity-container)
