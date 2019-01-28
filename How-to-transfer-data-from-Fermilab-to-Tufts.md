@@ -11,5 +11,5 @@
 * Log into meitner
 * copy the singularity setup script from here `/media/hdd1/nutufts/setup_files/`. You need version 2 (which is the version run on the Tufts grid)
 
-    cp /media/hdd1/nutufts/setup_files/setup_singularity2.sh`
+      cp /media/hdd1/nutufts/setup_files/setup_singularity2.sh`
 
