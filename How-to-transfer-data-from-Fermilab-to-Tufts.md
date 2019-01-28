@@ -39,4 +39,13 @@ Note, before actually building the container, we have to download some security 
 
       mkdir /tmp/$USER
 
+* get your login credentials from fermilab. Use your Fermilab account name, marked here as fnal-name.
+
+      kinit fnal-name@FNAL.GOV
+
+* we need the login credentials, because we need to transfer certificates from fermilab. We do that by 
+
+      scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/grid-security /tmp/$USER
+      scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
+
       
