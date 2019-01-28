@@ -46,15 +46,13 @@ Note, before actually building the container, we have to download some security 
 * we need the login credentials, because we need to transfer certificates from fermilab. We do that by 
 
       scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/grid-security /tmp/$USER
-      scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
+      scp fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
 
-* Edit the container build file, `Singularity`, to copy the certificates from your `tmp` directory. Replace all the `$USER` instances to your user name. (We won't be able to rely on the shell to do this for us.) The following lines need to be changed
+* Edit the container build file, `Singularity`, to copy the certificates from your `tmp` directory. Set the `USER` to your username (on meitner). The following line needs to be changed
 
-      cp /tmp/$USER/krb5.conf /etc/
-      cp -r /tmp/$USER/grid-security/* /etc/$USER/grid-security/
-      cp /tmp/$USER/vomses /etc/
+      export USER=your-username
 
-* finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like.
+* finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like. Note that the environment variable, `SINGULARITY_BIN`, was defined by the `setup_singularity2.sh` script.
 
       sudo $SINGULARITY_BIN build xfer_xrootd.img Singulariy
 
