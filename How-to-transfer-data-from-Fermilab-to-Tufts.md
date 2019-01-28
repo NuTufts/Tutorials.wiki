@@ -18,8 +18,15 @@
       source ~/setup_singularity2.sh
 
 
-* make a working directory to build a new container. We provide an example below, but you make whatever directory you want.
+* make a working directory to build a new container. We provide an example below, but you make whatever directory you want. (doesn't have to be in the same directory as the setup script for example.)
 
        mkdir containers
+
+* go into the directory and clone the github repository that contains the build instructions for the container.
+
+      cd containers
+      git clone https://github.com/larbys/singularity-xrootd
+
+*  
 
       
