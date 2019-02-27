@@ -5,6 +5,9 @@ In fact, as the post-docs, grad. students, and myself have found, you will proba
 Here is a list of the machines and what they provide. Below we provide instructions to access them. Note that I do not list the IP addresses of most machines here as a minor barrier to hackers. You will have to access a password-protected page to see them (or ask one of the students on our group's slack).
 
 * [Tufts](#At-Tufts)
+* [Fermilab](#Fermilab)
+* [Other Universities](#Other-universities)
+
 
 # At Tufts
 
