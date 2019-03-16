@@ -25,6 +25,18 @@ When developing, it's easier to work on one's own laptop. However, our data requ
 
 If you can set that up, great. But it's much easier to start by working remotely on one of the lab machines. For this tutorial, we assume you are on the `Meitner` machine in the lab.
 
+## setting up the code using a singularity image
+
+We will work inside a singularity container.  We'll start the container and then set up the environment variables to use the code installed inside. We do this so that (1) you do not need to build the libraries we need and (2) eventually we want to run our analysis on the Tufts cluster which requires running code inside a container.
+
+So, first, after logging into Meitner, start the container by the following:
+
+    $ singularity shell /media/
+    > bash
+    $ source /usr/local/ubdl/setenv.sh
+    $ source /usr/local/ubdl/configure.sh
+
+
 # Getting a file
 
-The first thing to developing our code is to get a test file
+The first thing to developing our code is to get a test file.
