@@ -31,12 +31,28 @@ We will work inside a singularity container.  We'll start the container and then
 
 So, first, after logging into Meitner, start the container by the following:
 
-    $ singularity shell /media/
-    > bash
+    $ singularity shell -B /media:/media /media/hdd1/larbys/containers/ubdl/LArbys-larbys-containers-master-ubdldev.simg
+    Singularity: Invoking an interactive shell within container...
+    Singularity LArbys-larbys-containers-master-ubdldev.simg:$> bash
+
+Note that you'll get a prompt ( ..>) into which you type `bash` to get a `bash` shell.
+
+Now, set up the `LArCV` code by typing:
+
     $ source /usr/local/ubdl/setenv.sh
     $ source /usr/local/ubdl/configure.sh
 
+You can check everything is set up correctly with
+
+    $ python -c "from larcv import larcv"
+    cling::DynamicLibraryManager::loadLibrary(): libtorch.so.1: cannot open shared object file: No such file or directory
+
+If the `libtorch.so.1` error is the only issue, then things are ok.
+
+Note that you will need to run these steps everytime you log into the machine.
 
 # Getting a file
 
-The first thing to developing our code is to get a test file.
+After setting up the software, you'll need a test file.  Information on the data we keep at the Tufts cluster is found [here]().  However, for this tutorial, we keep a test file at
+
+    
