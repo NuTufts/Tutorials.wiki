@@ -37,14 +37,14 @@ class Point {
 ```
 
 With these, we have objects that describe the interaction.  
-The somewhat nested relationship between pieces of the data is captured in the structure of the classes.
+The complicated, nested relationship between pieces of the data is captured in the structure of the classes.
 With the data represented as objects, we can more easily use this information to do analyses.
 
 In ROOT, we can create these objects and fill their values.
 We can then write instances of these classes to a file. Later on, when we load the
-file, we can ask for the class instance to be recreated with the values they previously had.
+file, we can ask for the class instances to be recreated with the values they previously had.
 Of course, under the hood, ROOT takes the data and stores it as a table of numbers in the file
-(i.e. serializes it). But we do not have to write any code for how to move the data in and out of a file storage format.
+(i.e. serializes it). What's convenient is that we do not have to write the code for how to move the data in and out of a file storage format.
 
 ## For LArTPC images
 
