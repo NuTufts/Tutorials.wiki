@@ -1,5 +1,7 @@
 This is how you setup the environment variables for the Geant4
 
+## On meitner
+
     source /usr/local/geant4.10.4.1/bin/geant4.sh
 
 That's it. You can see the variables that were changed:
