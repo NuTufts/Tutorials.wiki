@@ -24,4 +24,5 @@ instructions for our machines
 
 We keep instructions for common tasks we do with Geant4 here.
 
-(nothing yet!)
+* [Setting up the environment variables](https://github.com/NuTufts/Tutorials/wiki/Geant4:-setting-up-the-shell)
+* [Build the examples on group machines]()
