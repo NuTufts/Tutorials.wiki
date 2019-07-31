@@ -63,6 +63,7 @@ Note, before actually building the container, we have to download some security 
 
       scp -r fnal-name@uboonegpvm04.fnal.gov:/etc/grid-security /tmp/$USER
       scp fnal-name@uboonegpvm04.fnal.gov:/etc/vomses /tmp/$USER
+      scp fnal-name@uboonegpvm04.fnal.gov:/etc/krb5.conf /tmp/$USER/.
 
 * Edit the container build file, `Singularity`, to copy the certificates from your `tmp` directory. Set the `USER` to your username (on meitner). The following line needs to be changed
 
@@ -70,7 +71,7 @@ Note, before actually building the container, we have to download some security 
 
 * finally, build the container. In the example below, `xfer_xrootd.img`, is used as an example, you can use whatever you like. Note that the environment variable, `SINGULARITY_BIN`, was defined by the `setup_singularity2.sh` script.
 
-      sudo -E $SINGULARITY_BIN build xfer_xrootd.img Singulariy
+      sudo -E $SINGULARITY_BIN build xfer_xrootd.img Singularity
 
 
 
