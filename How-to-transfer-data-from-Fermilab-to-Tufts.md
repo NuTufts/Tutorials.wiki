@@ -12,6 +12,8 @@ These instructions have the specific case of members of the Tufts group in mind 
 
 ## instructions
 
+* Make the .pkl file
+* Setup certificates 
 * [create singularity container with tools for transferring on meitner](https://github.com/NuTufts/Tutorials/wiki/How-to-transfer-data-from-Fermilab-to-Tufts#creating-the-singularity-container)
 * move the container onto the Tufts grid
 * define the setup of files to transfer
@@ -21,7 +23,35 @@ These instructions have the specific case of members of the Tufts group in mind 
 
 ## description of files one might want to transfer
 
+# Make the .pkl file
 
+* NOTE: Throughout this process, use the same fermi gpvm! 
+* Log into the fermi gpvm 
+* Create a work directory
+      
+      cd /uboone/app/users/your-username
+      mkdir xferfiles
+      cd xferfiles
+
+* Setup uboone code (replace the second line with the newest version of uboonecode)
+       
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      setup uboonecode v08_00_00_03 -q e17:prof
+
+* Copy the example python script to your work directory
+
+      cp /uboone/app/users/tmw/projects/mcc9processing/make_path_list.py .
+
+* Edit the dataset_lists variable in the python script to the files you wish to copy. File definitions can be found here: 
+ https://microboone-exp.fnal.gov/at_work/AnalysisTools/    Ask someone in the dl group if you need the username and password.
+
+* Run the script
+
+      python make_path_list.py
+
+* The output should be a pkl file for each entry you put in dataset_lists.py
+
+## Copy the pkl files to the tufts cluster 
 # Creating the singularity container
 
 ## Setup singularity on meitner and get the build instructions for the container
