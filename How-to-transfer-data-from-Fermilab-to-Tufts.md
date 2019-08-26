@@ -15,8 +15,7 @@ These instructions have the specific case of members of the Tufts group in mind 
 * Make the .pkl file
 * Setup certificates 
 * [create singularity container with tools for transferring on meitner](https://github.com/NuTufts/Tutorials/wiki/How-to-transfer-data-from-Fermilab-to-Tufts#creating-the-singularity-container)
-* Define the setup of files to transfer
-* Setup a job on tufts grid to start the transfer
+* Define the setup of files to transfer and transfer them
 * check the transfer
 * (optional) register the files into the Tufts-PUBS database in order to process the files through the DL-LEE reconstruction chain
 
@@ -55,7 +54,7 @@ These instructions have the specific case of members of the Tufts group in mind 
 * In a separate window, log into the tufts cluster. 
 * Go to the data directory (assuming mcc9 in this example)
 
-     cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
+       cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
 
 * ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
 * copy your pkl files from fermilab to this location.
@@ -64,13 +63,13 @@ These instructions have the specific case of members of the Tufts group in mind 
 Do this step if you have more than one pkl file.
 * In the directory from the previous step, copy the mergeing script
    
-     cp /cluster/tufts/wongjiradlab/larbys/data/mcc9/sort_filelists.py .
+       cp /cluster/tufts/wongjiradlab/larbys/data/mcc9/sort_filelists.py .
 
 * Edit the main function of this script to fit the files you want to copy (see the other examples in the script for guidance)
 
 * Run the script. The output should be one pkl file.
 
-     python sort_filelists.py
+       python sort_filelists.py
 
 # Get certificates
 
@@ -140,8 +139,37 @@ Note, before actually building the container, we have to download some security 
 
 * copy xfer_xrootd.img to your directory on the tufts cluster once it finishes. This may take a while.
 
-# Define the setup of files to transfer
-# Setup a job on tufts grid to start the transfer
+# Define the setup of files and transfer them
+
+*log into tufts fastx - this allows you to run in a screen for long jobs 
+    
+      ssh your-username@fastx-dev.cluster.tufts.edu
+
+* create a screen so that you can close your terminal without killing the transfer
+    
+      screen
+
+* go to the directory you copied the container to.  In that directory run this to start the container:
+ 
+      module load singularity
+      singularity shell xfer_xrootd.img
+      bash
+
+* go to the data folder
+
+      cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
+
+* edit the setup script (example_setup_container_taritree.sh) to use your username and point to your certificates.
+
+* source the setup script
+   
+      source example_setup_container_taritree.sh
+
+* Edit the file merged_xfer.py (or make a new version). In the main function, edit the mergedlist variable to point to the pkl file you made.
+
+* Run the python script to transfer files.
+
+      python merged_xfer.py
 
 
        
