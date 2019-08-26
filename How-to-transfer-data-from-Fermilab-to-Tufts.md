@@ -15,9 +15,8 @@ These instructions have the specific case of members of the Tufts group in mind 
 * Make the .pkl file
 * Setup certificates 
 * [create singularity container with tools for transferring on meitner](https://github.com/NuTufts/Tutorials/wiki/How-to-transfer-data-from-Fermilab-to-Tufts#creating-the-singularity-container)
-* move the container onto the Tufts grid
-* define the setup of files to transfer
-* setup a job on tufts grid to start the transfer
+* Define the setup of files to transfer
+* Setup a job on tufts grid to start the transfer
 * check the transfer
 * (optional) register the files into the Tufts-PUBS database in order to process the files through the DL-LEE reconstruction chain
 
@@ -52,6 +51,42 @@ These instructions have the specific case of members of the Tufts group in mind 
 * The output should be a pkl file for each entry you put in dataset_lists.py
 
 ## Copy the pkl files to the tufts cluster 
+
+* In a separate window, log into the tufts cluster. 
+* Go to the data directory (assuming mcc9 in this example)
+
+     cd /cluster/tufts/wongjiradlab/larbys/data/mcc9
+
+* ls to look at the contents. If a folder already exists that matches the files you want to copy, go into that folder. Otherwise, make a new folder and go into it. (i.e. mcc9_v13_bnbnue_corsika)
+* copy your pkl files from fermilab to this location.
+
+## Merge the pkl files
+Do this step if you have more than one pkl file.
+* In the directory from the previous step, copy the mergeing script
+   
+     cp /cluster/tufts/wongjiradlab/larbys/data/mcc9/sort_filelists.py .
+
+* Edit the main function of this script to fit the files you want to copy (see the other examples in the script for guidance)
+
+* Run the script. The output should be one pkl file.
+
+     python sort_filelists.py
+
+# Get certificates
+
+* Log back into Fermilab
+* Setup uboone code again
+
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      setup uboonecode v08_00_00_03 -q e17:prof
+
+* Run the following commands to generate certificates:
+    
+      setup jobsub_client
+      kinit you-username
+      kx509
+      voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysissetup jobsub_client
+
 # Creating the singularity container
 
 ## Setup singularity on meitner and get the build instructions for the container
@@ -103,6 +138,10 @@ Note, before actually building the container, we have to download some security 
 
       sudo -E $SINGULARITY_BIN build xfer_xrootd.img Singularity
 
+* copy xfer_xrootd.img to your directory on the tufts cluster once it finishes. This may take a while.
+
+# Define the setup of files to transfer
+# Setup a job on tufts grid to start the transfer
 
 
        
