@@ -84,8 +84,6 @@ Do this step if you have more than one pkl file.
       setup jobsub_client
       kinit you-username
       kx509
-      voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
-      setup jobsub_client
 
 # Creating the singularity container
 
